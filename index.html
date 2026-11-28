@@ -1685,5 +1685,59 @@ if (document.readyState === 'loading'){
 
 })();
 </script>
+<!-- ============ 新游戏注入补丁 ============ -->
+<script>
+(function(){
+  'use strict';
+
+  function injectGames() {
+    const newGames = [
+      { name: '🛡️ 无尽防线', desc: '包游战场 · 塔防生存挑战', url: 'https://www.dumate.cn/artifacts/cawysucp01ft' },
+      { name: '🔫 FPS射击', desc: '第一人称 · 3D枪战模拟', url: 'https://www.dumate.cn/artifacts/nzkyexf2y209' },
+      { name: '🚀 包游战场3D', desc: '包游战场 · 3D 版本', url: 'https://www.dumate.cn/artifacts/baoyou' }
+    ];
+
+    // 1. 注入首页卡片
+    const homeCards = document.querySelector('#page-home .cards');
+    if (homeCards && !document.getElementById('injected-home-games')) {
+      let html = '';
+      newGames.forEach(g => {
+        html += `<div class="card" onclick="window.open('${g.url}','_blank')">
+          <span class="icon">${g.name.split(' ')[0]}</span>
+          <h3>${g.name.split(' ')[1]}</h3>
+          <p>${g.desc}</p>
+          <span class="tag free">免费</span>
+        </div>`;
+      });
+      // 用一个隐藏的span做标记，防止重复注入
+      homeCards.insertAdjacentHTML('beforeend', `<span id="injected-home-games" style="display:none;"></span>` + html);
+    }
+
+    // 2. 注入游戏中心列表
+    const gamePage = document.getElementById('page-game');
+    if (gamePage && !document.getElementById('injected-list-games')) {
+      let html = `<span id="injected-list-games" style="display:none;"></span>`;
+      newGames.forEach(g => {
+        html += `<div class="game-item">
+          <div class="info">
+            <h3>${g.name}</h3>
+            <p>${g.desc}</p>
+            <div class="price">🆓 免费体验</div>
+          </div>
+          <a href="${g.url}" target="_blank" class="btn-play">开始游戏</a>
+        </div>`;
+      });
+      gamePage.insertAdjacentHTML('beforeend', html);
+    }
+  }
+
+  // 确保页面加载完毕后执行
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(injectGames, 300));
+  } else {
+    setTimeout(injectGames, 300);
+  }
+})();
+</script>
 </body>
 </html>
