@@ -1739,5 +1739,47 @@ if (document.readyState === 'loading'){
   }
 })();
 </script>
+<!-- ============ 补丁：FPS单机·战场模式 ============ -->
+<script>
+(function(){
+  function injectFPS(){
+    if (document.getElementById('mc-fps-card')) return;
+
+    // 1. 首页产品卡片
+    const cards = document.querySelector('#page-home .cards');
+    if (cards) {
+      cards.insertAdjacentHTML('beforeend', `
+        <div class="card" id="mc-fps-card" onclick="window.open('https://baoyouwenhua.github.io/mc/','_blank')">
+          <span class="icon">🔫</span>
+          <h3>FPS单机 · 战场模式</h3>
+          <p>最好玩的版本 · 单人战役射击</p>
+          <span class="tag free">免费</span>
+        </div>
+      `);
+    }
+
+    // 2. 游戏中心列表
+    const gamePage = document.getElementById('page-game');
+    if (gamePage && !document.getElementById('mc-fps-item')) {
+      gamePage.insertAdjacentHTML('beforeend', `
+        <div class="game-item" id="mc-fps-item">
+          <div class="info">
+            <h3>🔫 FPS单机 · 战场模式</h3>
+            <p>最好玩的版本 · 单人战役射击</p>
+            <div class="price">🆓 免费体验</div>
+          </div>
+          <a href="https://baoyouwenhua.github.io/mc/" target="_blank" class="btn-play">开始游戏</a>
+        </div>
+      `);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(injectFPS, 300));
+  } else {
+    setTimeout(injectFPS, 300);
+  }
+})();
+</script>
 </body>
 </html>
