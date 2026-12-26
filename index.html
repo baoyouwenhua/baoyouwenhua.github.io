@@ -1781,5 +1781,61 @@ if (document.readyState === 'loading'){
   }
 })();
 </script>
+<!-- ============ 补丁：隐藏旧古建占位 + 新增古建复原入口 ============ -->
+<script>
+(function(){
+  function patchForbiddenCity(){
+    // 1. 隐藏首页旧的“古建复原·制作中”卡片
+    document.querySelectorAll('#page-home .cards .card').forEach(card => {
+      if (card.onclick && card.onclick.toString().includes('showBuildingMsg')) {
+        card.style.display = 'none';
+      } else if ((card.textContent || '').includes('古建复原')) {
+        card.style.display = 'none';
+      }
+    });
+
+    // 2. 隐藏游戏中心旧的“古建复原模拟器·制作中”
+    document.querySelectorAll('#page-game .game-item').forEach(item => {
+      if ((item.textContent || '').includes('古建复原模拟器')) {
+        item.style.display = 'none';
+      }
+    });
+
+    // 3. 首页新增卡片
+    const homeCards = document.querySelector('#page-home .cards');
+    if (homeCards && !document.getElementById('forbidden-city-card')) {
+      homeCards.insertAdjacentHTML('beforeend', `
+        <div class="card" id="forbidden-city-card" onclick="window.open('https://baoyouwenhua.github.io/ab/','_blank')">
+          <span class="icon">🏯</span>
+          <h3>紫禁城 · 营造司</h3>
+          <p>太和殿3D复原 · 榫卯拼装 · 古法工序</p>
+          <span class="tag free">免费</span>
+        </div>
+      `);
+    }
+
+    // 4. 游戏中心新增列表项
+    const gamePage = document.getElementById('page-game');
+    if (gamePage && !document.getElementById('forbidden-city-item')) {
+      gamePage.insertAdjacentHTML('beforeend', `
+        <div class="game-item" id="forbidden-city-item">
+          <div class="info">
+            <h3>🏯 紫禁城 · 营造司</h3>
+            <p>3D古建修复 · 17批构件 · 七道工序 · 榫卯拼装太和殿</p>
+            <div class="price">🆓 免费体验</div>
+          </div>
+          <a href="https://baoyouwenhua.github.io/ab/" target="_blank" class="btn-play">开始游戏</a>
+        </div>
+      `);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(patchForbiddenCity, 500));
+  } else {
+    setTimeout(patchForbiddenCity, 500);
+  }
+})();
+</script>
 </body>
 </html>
